@@ -3,357 +3,1156 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carlo (@cashcarlo24) | Full-Stack & Web3 Developer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen">
-  <div class="max-w-3xl mx-auto px-6 py-16">
-    
-    <!-- Hero Header -->
-    <header class="mb-12">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-5">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        Available for 24–48h Web3 frontend & wallet fixes
-      </div>
+  <title>Carlo (@cashcarlo24) — Onchain & Full-Stack Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F4F1EA;
+      --paper-alt: #ECE7DC;
+      --ink: #111110;
+      --muted: #625F58;
+      --rule: #CFC9BC;
+      --accent: #D94524;
+      --accent-soft: rgba(217, 69, 36, 0.09);
+      --green: #1A7F4B;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
 
-      <!-- Builder Identity Row -->
-      <div class="flex items-center gap-4 mb-4">
-        <img 
-          src="https://github.com/luckyluke300.png" 
-          alt="Carlo" 
-          onerror="this.src='https://ui-avatars.com/api/?name=Carlo&background=1e293b&color=38bdf8&bold=true'"
-          class="w-14 h-14 rounded-full border-2 border-slate-800 object-cover bg-slate-900"
-        />
-        <div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            Carlo <span class="text-slate-500 font-mono text-base font-normal">@cashcarlo24</span>
-          </h1>
-          <p class="text-xs sm:text-sm text-blue-400 font-medium">
-            Solo Full-Stack & Onchain Frontend Developer
-          </p>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Optional Blueprint Grid Mode */
+    body.grid-mode {
+      background-image:
+        linear-gradient(to right, rgba(217, 69, 36, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(217, 69, 36, 0.1) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    /* Frame Container */
+    .frame {
+      max-width: 1120px;
+      margin: 0 auto;
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Utility Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .util-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      border: 1px solid var(--rule);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .util-btn:hover, .util-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-main {
+      padding: 56px 32px 48px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    h1 .italic-accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      font-size: 1.12em;
+      padding-right: 4px;
+    }
+
+    .hero-copy {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 12px 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--ink);
+      transition: background 0.15s, color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      padding: 12px 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--rule);
+      transition: border-color 0.15s, background 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: var(--paper-alt);
+    }
+
+    /* Hero Side Spec Column */
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .meta-block {
+      padding: 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .meta-block:last-child {
+      border-bottom: none;
+    }
+
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .stack-item {
+      padding: 3px 8px;
+      border: 1px solid var(--rule);
+      background: var(--paper-alt);
+    }
+
+    .identity-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--rule);
+    }
+
+    .identity-row:last-child {
+      border-bottom: none;
+    }
+
+    .identity-row span:first-child {
+      color: var(--muted);
+    }
+
+    /* Section Header Strip */
+    .section-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper-alt);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Interactive Split Work Stage */
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .work-index {
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-row {
+      padding: 28px 24px;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+      width: 100%;
+      transition: background 0.15s;
+      position: relative;
+      display: block;
+    }
+
+    .project-row:last-child {
+      border-bottom: none;
+    }
+
+    .project-row:hover {
+      background: var(--paper-alt);
+    }
+
+    .project-row.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .project-row.active .proj-meta,
+    .project-row.active .proj-sub {
+      color: #B7B2A6;
+    }
+
+    .project-row.active .proj-tag {
+      border-color: rgba(244, 241, 234, 0.25);
+      color: var(--paper);
+    }
+
+    .proj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+
+    .proj-meta {
+      color: var(--muted);
+    }
+
+    .proj-tag {
+      border: 1px solid var(--rule);
+      padding: 2px 7px;
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    .proj-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .proj-sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Right Inspector Panel */
+    .inspector {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--paper);
+    }
+
+    .inspector-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .inspector-title {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .inspector-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    /* Interactive Flow Simulator Box */
+    .sim-box {
+      border: 1px solid var(--ink);
+      background: var(--paper-alt);
+      margin-bottom: 24px;
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      background: var(--paper);
+    }
+
+    .sim-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .sim-step-btn {
+      padding: 10px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      border-right: 1px solid var(--rule);
+      text-align: center;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .sim-step-btn:last-child {
+      border-right: none;
+    }
+
+    .sim-step-btn:hover {
+      background: var(--paper);
+    }
+
+    .sim-step-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .sim-body {
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .sim-code-line {
+      color: var(--ink);
+    }
+
+    .sim-note {
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+
+    .spec-bullets {
+      list-style: none;
+      border-top: 1px solid var(--rule);
+      margin-bottom: 24px;
+    }
+
+    .spec-bullets li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 13px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .spec-bullets li span.num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      min-width: 22px;
+    }
+
+    .inspector-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer Telemetry Bar */
+    footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover, .footer-links button:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Command Palette Modal */
+    .cmd-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 16, 0.55);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 14vh;
+      z-index: 100;
+    }
+
+    .cmd-backdrop.open {
+      display: flex;
+    }
+
+    .cmd-box {
+      width: min(560px, 92vw);
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .cmd-input-wrap {
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--rule);
+      gap: 10px;
+      font-family: var(--font-mono);
+    }
+
+    .cmd-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .cmd-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .cmd-item {
+      width: 100%;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+    }
+
+    .cmd-item:last-child {
+      border-bottom: none;
+    }
+
+    .cmd-item.selected, .cmd-item:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .cmd-item .cmd-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    .cmd-footer {
+      padding: 8px 16px;
+      background: var(--paper-alt);
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      border: 1px solid var(--ink);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: transform 0.2s, opacity 0.2s;
+      z-index: 120;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero, .work-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-main, .work-index {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .hero-main {
+        padding: 40px 20px 32px;
+      }
+      .inspector {
+        padding: 24px 20px;
+      }
+      .sim-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .sim-step-btn:nth-child(2) {
+        border-right: none;
+      }
+      .sim-step-btn:nth-child(1), .sim-step-btn:nth-child(2) {
+        border-bottom: 1px solid var(--rule);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="frame">
+    <!-- Top Utility Bar -->
+    <nav class="topbar">
+      <div class="topbar-left">
+        <strong>CARLO // LUCKYLUKE300</strong>
+        <span><span class="status-dot"></span>AVAILABLE FOR WORK</span>
+        <span id="live-clock" style="color: var(--muted);">NBO --:--:-- EAT</span>
+      </div>
+      <div class="topbar-right">
+        <button id="grid-toggle" class="util-btn" onclick="toggleGrid()">[GRID: OFF]</button>
+        <button id="sfx-toggle" class="util-btn active" onclick="toggleSfx()">[SFX: ON]</button>
+        <button class="util-btn" onclick="openCmd()">[⌘K / MENU]</button>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">Full-Stack &amp; Onchain Engineer</div>
+        <h1>
+          Building <span class="italic-accent">fast</span> software &amp; onchain systems on Base.
+        </h1>
+        <p class="hero-copy">
+          I'm Carlo—a software engineering student and solo developer shipping real-money games, autonomous AI agent escrow infrastructure, and reliable Web3 frontends.
+        </p>
+        <div class="hero-actions">
+          <a href="#work" class="btn-primary" onclick="playClick()">Inspect Work ↓</a>
+          <a href="https://luckyluke300.github.io/services/" target="_blank" class="btn-outline" onclick="playClick()">Hire / Services ↗</a>
+          <button class="btn-outline" onclick="copyDiscord()">Discord: luckyluke7057</button>
         </div>
       </div>
 
-      <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-5">
-        I fix broken mobile wallet connections, build clean mint/claim pages on Base & Ethereum, and ship real-time Discord/Telegram contract bots. Fixed prices in USDC. Direct communication—no agency middlemen.
-      </p>
-
-      <!-- Tech Stack Pills -->
-      <div class="flex flex-wrap gap-2 mb-6 text-xs font-mono text-slate-300">
-        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">React / Vite / Next.js</span>
-        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">Base & Ethereum</span>
-        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">Wagmi / RainbowKit</span>
-        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">Cloudflare Workers</span>
-        <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800">Firebase</span>
-      </div>
-      
-      <!-- Top Action Links -->
-      <div class="flex flex-wrap gap-3 text-xs sm:text-sm font-medium">
-        <a href="#offers" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition">
-          View Fixed Packages
-        </a>
-        <a href="https://x.com/cashcarlo24" target="_blank" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-2">
-          <span>X: @cashcarlo24</span> ↗
-        </a>
-        <button onclick="copyDiscord(this)" class="px-4 py-2.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 transition flex items-center gap-2 font-mono">
-          <span>Discord: luckyluke7057</span>
-          <span class="text-[10px] bg-indigo-500/20 px-1.5 py-0.5 rounded text-indigo-200 copy-badge">Copy</span>
-        </button>
-        <a href="https://github.com/luckyluke300" target="_blank" class="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition flex items-center gap-2">
-          <span>GitHub</span> ↗
-        </a>
-      </div>
+      <aside class="hero-meta">
+        <div class="meta-block">
+          <div class="meta-label">Identity &amp; Coordinates</div>
+          <div class="identity-row"><span>Handle</span><strong>@cashcarlo24</strong></div>
+          <div class="identity-row"><span>GitHub</span><strong>luckyluke300</strong></div>
+          <div class="identity-row"><span>Base</span><strong>Nairobi, KE (UTC+3)</strong></div>
+          <div class="identity-row"><span>Focus</span><strong>Base / Agents / UI</strong></div>
+        </div>
+        <div class="meta-block">
+          <div class="meta-label">Core Stack</div>
+          <div class="stack-list">
+            <span class="stack-item">JavaScript / TS</span>
+            <span class="stack-item">React / Vite</span>
+            <span class="stack-item">Solidity / Base</span>
+            <span class="stack-item">Python</span>
+            <span class="stack-item">Cloudflare Workers</span>
+            <span class="stack-item">Firebase</span>
+          </div>
+        </div>
+      </aside>
     </header>
 
-    <!-- Flagship Case Study: TapStar -->
-    <section class="mb-14">
-      <h2 class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-4">Live Proof of Work</h2>
-      <div class="p-6 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition">
-        <div class="flex items-start justify-between flex-wrap gap-2 mb-2">
-          <h3 class="text-xl font-bold text-white">TapStar Space — Real-Money PvP Game on Base</h3>
-          <span class="text-xs px-2.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono">Live on Base</span>
-        </div>
-        <p class="text-slate-300 text-sm mb-4 leading-relaxed">
-          Designed, built, and shipped a real-money competitive browser game on Base. Handles player stakes, tamper-proof backend match verification, and instant token payouts.
-        </p>
-        <ul class="text-sm text-slate-400 space-y-2 mb-6 list-disc list-inside">
-          <li><strong>Holding & Escrow Contract:</strong> Smart contract that securely locks stakes until a match completes.</li>
-          <li><strong>Tamper-Proof Verification:</strong> Server verifies the real winner with cryptographic signatures before releasing funds.</li>
-          <li><strong>Fast Cloud Backend:</strong> Real-time multiplayer matchmaking and state sync powered by Cloudflare Workers & Firebase.</li>
-          <li><strong>Clean Mobile UI:</strong> Smooth wallet connections and responsive controls across iOS Safari, Android, and desktop.</li>
-        </ul>
-        <div class="flex flex-wrap gap-4 text-xs font-mono">
-          <a href="https://tapstar.space" target="_blank" class="text-blue-400 hover:underline">Launch TapStar App ↗</a>
-          <span class="text-slate-600">•</span>
-          <a href="https://basescan.org/address/0xC96bf9BE7C47624CCdB4104dB4F9DC247b7a52c4#code" target="_blank" class="text-blue-400 hover:underline">Verified Base Contract ↗</a>
-        </div>
-      </div>
-    </section>
+    <!-- Selected Work Strip -->
+    <div id="work" class="section-strip">
+      <span>Selected Work — 03 Indexed</span>
+      <span>Click any row to inspect &amp; simulate</span>
+    </div>
 
-    <!-- NEW: Before / After Fix Example -->
-    <section class="mb-14">
-      <h2 class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-4">What I Fix Every Week (Before & After)</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-        
-        <!-- Before Card -->
-        <div class="p-5 rounded-xl bg-rose-950/20 border border-rose-500/20">
-          <div class="inline-block px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 font-mono font-bold mb-2">❌ BEFORE (Common Launch Bugs)</div>
-          <ul class="text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
-            <li>Wallet modal crops off-screen on iPhone Safari / mobile browsers.</li>
-            <li>Users on Ethereum mainnet get a silent red error instead of an auto-prompt to switch to Base.</li>
-            <li>Clicking "Mint" or "Pay" freezes the button if the user rejects the signature in MetaMask.</li>
-          </ul>
-        </div>
-
-        <!-- After Card -->
-        <div class="p-5 rounded-xl bg-emerald-950/20 border border-emerald-500/20">
-          <div class="inline-block px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono font-bold mb-2">✓ AFTER (24h Turnaround Fix)</div>
-          <ul class="text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
-            <li>Responsive mobile drawer that fits every phone viewport cleanly.</li>
-            <li>Automatic 1-click network switching to Base before any transaction fires.</li>
-            <li>Clear loading spinners, graceful error recovery, and instant Basescan receipt links.</li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Fixed-Price Micro Offers with Interactive Modals -->
-    <section id="offers" class="mb-14">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-xs uppercase tracking-wider font-semibold text-slate-400">Fixed-Price Packages (Paid in USDC on Base)</h2>
-        <span class="text-xs text-slate-500">Click any package for full specs</span>
-      </div>
-      
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        
-        <!-- Card 1 -->
-        <div onclick="openModal('modal-mobile')" class="cursor-pointer p-5 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-blue-500/60 hover:bg-slate-900 transition flex flex-col justify-between group">
-          <div>
-            <div class="text-xs font-semibold text-blue-400 uppercase tracking-wide mb-1">Quick Fix</div>
-            <h4 class="font-bold text-white text-base mb-2 group-hover:text-blue-300 transition">Mobile & Wallet Fix</h4>
-            <p class="text-xs text-slate-400 leading-relaxed mb-4">Fix wallet connection drops, broken layouts on iPhone/Android, and stuck buttons.</p>
+    <!-- Interactive Split Work Stage -->
+    <main class="work-grid">
+      <!-- Left: Project Index -->
+      <div class="work-index" id="project-index">
+        <button class="project-row active" data-id="tapstar" onclick="selectProject('tapstar')">
+          <div class="proj-top">
+            <span class="proj-meta">01 // 2026</span>
+            <span class="proj-tag">Live on Base</span>
           </div>
-          <div>
-            <div class="text-lg font-bold text-white mb-1">$80 <span class="text-xs text-slate-500 font-normal">USDC</span></div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="text-emerald-400">⚡ 24h Turnaround</span>
-              <span class="text-blue-400 group-hover:underline">View Details →</span>
-            </div>
+          <div class="proj-title">
+            <span>TapStar Space</span>
+            <span class="mono">→</span>
           </div>
-        </div>
+          <p class="proj-sub">Real-money PvP browser game with smart-contract stake escrow and signed server payouts.</p>
+        </button>
 
-        <!-- Card 2 -->
-        <div onclick="openModal('modal-claim')" class="cursor-pointer p-5 rounded-lg bg-slate-900/60 border border-blue-500/40 bg-blue-500/[0.03] hover:border-blue-400 hover:bg-slate-900 transition flex flex-col justify-between relative group">
-          <div class="absolute -top-2.5 right-3 text-[10px] uppercase font-bold tracking-wider bg-blue-600 text-white px-2 py-0.5 rounded">Most Popular</div>
-          <div>
-            <div class="text-xs font-semibold text-blue-400 uppercase tracking-wide mb-1">Integration</div>
-            <h4 class="font-bold text-white text-base mb-2 group-hover:text-blue-300 transition">Mint / Claim / Checkout</h4>
-            <p class="text-xs text-slate-400 leading-relaxed mb-4">Ready-to-use page connecting your contract or crypto payment flow to user wallets.</p>
+        <button class="project-row" data-id="escrow" onclick="selectProject('escrow')">
+          <div class="proj-top">
+            <span class="proj-meta">02 // 2026</span>
+            <span class="proj-tag">Protocol / AI</span>
           </div>
-          <div>
-            <div class="text-lg font-bold text-white mb-1">$180 <span class="text-xs text-slate-500 font-normal">USDC</span></div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="text-emerald-400">⚡ 48h Turnaround</span>
-              <span class="text-blue-400 group-hover:underline">View Details →</span>
-            </div>
+          <div class="proj-title">
+            <span>Agent Escrow</span>
+            <span class="mono">→</span>
           </div>
-        </div>
+          <p class="proj-sub">Autonomous USDC escrow infrastructure on Base for AI agents transacting without human custody.</p>
+        </button>
 
-        <!-- Card 3 -->
-        <div onclick="openModal('modal-bot')" class="cursor-pointer p-5 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-blue-500/60 hover:bg-slate-900 transition flex flex-col justify-between group">
-          <div>
-            <div class="text-xs font-semibold text-blue-400 uppercase tracking-wide mb-1">Backend Automation</div>
-            <h4 class="font-bold text-white text-base mb-2 group-hover:text-blue-300 transition">Discord / Telegram Bot</h4>
-            <p class="text-xs text-slate-400 leading-relaxed mb-4">Real-time alerts sent to your community channel whenever tokens are minted, bought, or staked.</p>
+        <button class="project-row" data-id="services" onclick="selectProject('services')">
+          <div class="proj-top">
+            <span class="proj-meta">03 // STUDIO</span>
+            <span class="proj-tag">24–48h Sprints</span>
           </div>
-          <div>
-            <div class="text-lg font-bold text-white mb-1">$250 <span class="text-xs text-slate-500 font-normal">USDC</span></div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="text-emerald-400">⚡ 48h Turnaround</span>
-              <span class="text-blue-400 group-hover:underline">View Details →</span>
-            </div>
+          <div class="proj-title">
+            <span>Web3 Fix &amp; Build Studio</span>
+            <span class="mono">→</span>
           </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- How It Works (3-Step Process) -->
-    <section class="mb-14">
-      <h2 class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-4">How It Works</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-        <div class="p-4 rounded-lg bg-slate-900/40 border border-slate-800/80">
-          <div class="text-blue-400 font-mono font-bold mb-1">01. Quick Audit</div>
-          <p class="text-slate-400 leading-relaxed">Send your link or repo via X (`@cashcarlo24`) or Discord (`luckyluke7057`). We confirm the exact fix and lock in the flat price.</p>
-        </div>
-        <div class="p-4 rounded-lg bg-slate-900/40 border border-slate-800/80">
-          <div class="text-blue-400 font-mono font-bold mb-1">02. 50% Kickoff Deposit</div>
-          <p class="text-slate-400 leading-relaxed">Send 50% upfront in USDC on Base. I start immediately and deploy a live staging preview link so you can test the fix on your phone.</p>
-        </div>
-        <div class="p-4 rounded-lg bg-slate-900/40 border border-slate-800/80">
-          <div class="text-blue-400 font-mono font-bold mb-1">03. Handoff & PR</div>
-          <p class="text-slate-400 leading-relaxed">Once you verify the live preview and approve, send the remaining 50% and I push the clean PR or production files immediately.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- About & Security Guarantee -->
-    <section class="mb-14">
-      <h2 class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-4">About & Security Guarantee</h2>
-      <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-800 text-xs space-y-3 text-slate-300 leading-relaxed">
-        <p>
-          <strong>Hi, I'm Carlo</strong> (also known as <span class="font-mono text-indigo-300">luckyluke300</span> on GitHub and <span class="font-mono text-indigo-300">luckyluke7057</span> on Discord). I'm a software engineering student and full-stack Web3 builder focused on shipping fast, reliable frontends and payment flows on Base and Ethereum.
-        </p>
-        <p class="text-slate-400">
-          🔒 <strong>Zero Key Access Needed:</strong> I never ask for private keys, seed phrases, or deployer wallet access. I only need your public contract address, public ABI, and frontend repo access to deliver your work safely.
-        </p>
-      </div>
-    </section>
-
-    <!-- Direct Contact Footer -->
-    <footer class="border-t border-slate-900 pt-8">
-      <div class="p-5 rounded-xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-        <div>
-          <h3 class="text-sm font-bold text-white">Ready to fix your frontend or payment flow?</h3>
-          <p class="text-xs text-slate-400 mt-0.5">Message me directly with your site link—I usually reply within a few hours.</p>
-        </div>
-        <div class="flex flex-wrap gap-2.5 text-xs font-mono">
-          <a href="https://x.com/cashcarlo24" target="_blank" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-sans font-semibold transition">
-            DM @cashcarlo24 on X ↗
-          </a>
-          <button onclick="copyDiscord(this)" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 transition flex items-center gap-1.5">
-            <span>Discord: luckyluke7057</span>
-            <span class="text-[10px] bg-indigo-500/20 px-1.5 py-0.5 rounded text-indigo-200 copy-badge">Copy</span>
-          </button>
-        </div>
+          <p class="proj-sub">Dedicated fixed-price services site for mobile wallet fixes, mint/claim pages, and contract bots.</p>
+        </button>
       </div>
 
-      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-        <p>Payments in USDC on Base or Ethereum • 50% upfront deposit</p>
-        <div class="flex items-center gap-4 font-mono">
-          <a href="https://github.com/luckyluke300" target="_blank" class="hover:text-slate-300 transition">GitHub</a>
-          <span>•</span>
-          <a href="https://x.com/cashcarlo24" target="_blank" class="hover:text-slate-300 transition">@cashcarlo24</a>
-        </div>
+      <!-- Right: Dynamic Inspector & Interactive Simulator -->
+      <section class="inspector" id="inspector">
+        <!-- Populated dynamically by JS -->
+      </section>
+    </main>
+
+    <!-- Footer Telemetry -->
+    <footer>
+      <div class="footer-links">
+        <a href="https://github.com/luckyluke300" target="_blank">GitHub ↗</a>
+        <a href="https://x.com/cashcarlo24" target="_blank">X (@cashcarlo24) ↗</a>
+        <a href="https://luckyluke300.github.io/services/" target="_blank">Services Site ↗</a>
+        <button onclick="copyDiscord()">Copy Discord</button>
       </div>
+      <div id="cursor-coords">X: 0000 // Y: 0000 — PRESS ⌘K</div>
     </footer>
-
   </div>
 
-  <!-- POPUP MODALS -->
-
-  <!-- Modal 1: Mobile & Wallet Fix -->
-  <div id="modal-mobile" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-xl max-w-lg w-full p-6 relative">
-      <button onclick="closeModal('modal-mobile')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
-      <div class="text-xs font-semibold text-blue-400 uppercase mb-1">Package Breakdown</div>
-      <h3 class="text-xl font-bold text-white mb-2">Mobile & Wallet Fix — $80 USDC</h3>
-      <p class="text-sm text-slate-300 mb-4 leading-relaxed">
-        Designed for projects whose site breaks on mobile browsers or where users get stuck trying to connect their wallet or switch networks.
-      </p>
-      <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">What's Included:</h4>
-      <ul class="text-xs text-slate-300 space-y-2 mb-5 list-disc list-inside">
-        <li><strong>Fix Mobile Viewport:</strong> Fix buttons, navigation bars, or wallet modals getting cropped on iPhone Safari and Android Chrome.</li>
-        <li><strong>Network Auto-Switch:</strong> Automatically prompt the user to switch chains (e.g. to Base) instead of throwing an unhandled error.</li>
-        <li><strong>Disconnect & Reject Recovery:</strong> Gracefully reset button states when a user cancels a signature request.</li>
-      </ul>
-      <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-xs text-slate-400 mb-5">
-        <strong>Turnaround:</strong> Within 24 hours of receiving repo access or code files.<br>
-        <strong>Requirements:</strong> Read/write access to your frontend repo or a zip of the source code.
+  <!-- Command Palette -->
+  <div class="cmd-backdrop" id="cmd-backdrop" onclick="if(event.target === this) closeCmd()">
+    <div class="cmd-box">
+      <div class="cmd-input-wrap">
+        <span style="color: var(--accent);">></span>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command or search..." autocomplete="off" />
       </div>
-      <div class="flex flex-wrap justify-end gap-2">
-        <button onclick="closeModal('modal-mobile')" class="px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs">Close</button>
-        <button onclick="copyDiscord(this)" class="px-3 py-2 rounded-lg bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-600/30 text-xs font-mono">
-          Discord: luckyluke7057 <span class="copy-badge">(Copy)</span>
-        </button>
-        <a href="https://x.com/cashcarlo24" target="_blank" class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-500 text-xs font-semibold">DM @cashcarlo24 ↗</a>
+      <div class="cmd-list" id="cmd-list"></div>
+      <div class="cmd-footer">
+        <span>↑↓ NAVIGATE • ↵ SELECT • ESC CLOSE</span>
+        <span>CARLO.OS</span>
       </div>
     </div>
   </div>
 
-  <!-- Modal 2: Mint / Claim Flow -->
-  <div id="modal-claim" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-xl max-w-lg w-full p-6 relative">
-      <button onclick="closeModal('modal-claim')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
-      <div class="text-xs font-semibold text-blue-400 uppercase mb-1">Package Breakdown</div>
-      <h3 class="text-xl font-bold text-white mb-2">Mint / Claim / Checkout — $180 USDC</h3>
-      <p class="text-sm text-slate-300 mb-4 leading-relaxed">
-        A complete, reliable frontend page allowing your users to connect their wallet, view token/NFT eligibility, and complete a mint, claim, or USDC payment.
-      </p>
-      <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">What's Included:</h4>
-      <ul class="text-xs text-slate-300 space-y-2 mb-5 list-disc list-inside">
-        <li><strong>Full Wallet Integration:</strong> Supports MetaMask, Coinbase Wallet, Rainbow, Phantom, and WalletConnect.</li>
-        <li><strong>Live Contract Reads:</strong> Displays remaining supply, user balance, and price in real-time.</li>
-        <li><strong>Transaction UX:</strong> Loading spinners, transaction pending alerts, and verified Basescan/Etherscan receipt links.</li>
-        <li><strong>Clean Responsive Design:</strong> Styled to match your existing brand colors and layout.</li>
-      </ul>
-      <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-xs text-slate-400 mb-5">
-        <strong>Turnaround:</strong> 48 hours.<br>
-        <strong>Requirements:</strong> Verified smart contract address and ABI (or contract source code).
-      </div>
-      <div class="flex flex-wrap justify-end gap-2">
-        <button onclick="closeModal('modal-claim')" class="px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs">Close</button>
-        <button onclick="copyDiscord(this)" class="px-3 py-2 rounded-lg bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-600/30 text-xs font-mono">
-          Discord: luckyluke7057 <span class="copy-badge">(Copy)</span>
-        </button>
-        <a href="https://x.com/cashcarlo24" target="_blank" class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-500 text-xs font-semibold">DM @cashcarlo24 ↗</a>
-      </div>
-    </div>
-  </div>
+  <!-- Toast -->
+  <div class="toast" id="toast">Copied to clipboard</div>
 
-  <!-- Modal 3: Discord / Telegram Bot -->
-  <div id="modal-bot" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-xl max-w-lg w-full p-6 relative">
-      <button onclick="closeModal('modal-bot')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
-      <div class="text-xs font-semibold text-blue-400 uppercase mb-1">Package Breakdown</div>
-      <h3 class="text-xl font-bold text-white mb-2">Discord / Telegram Notifier Bot — $250 USDC</h3>
-      <p class="text-sm text-slate-300 mb-4 leading-relaxed">
-        Keep your community active by broadcasting live onchain activity straight into your Discord server or Telegram group.
-      </p>
-      <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">What's Included:</h4>
-      <ul class="text-xs text-slate-300 space-y-2 mb-5 list-disc list-inside">
-        <li><strong>Onchain Event Listener:</strong> Watches your contract 24/7 for specific events (mints, purchases, stakes, or transfers).</li>
-        <li><strong>Formatted Embeds:</strong> Sends clean visual cards showing wallet address, amount, and direct Basescan transaction link.</li>
-        <li><strong>Serverless Hosting:</strong> Deployed on Cloudflare Workers so it runs reliably without monthly server bills.</li>
-      </ul>
-      <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-xs text-slate-400 mb-5">
-        <strong>Turnaround:</strong> 48 hours.<br>
-        <strong>Requirements:</strong> Discord Webhook URL (or Telegram bot token) and target contract address.
-      </div>
-      <div class="flex flex-wrap justify-end gap-2">
-        <button onclick="closeModal('modal-bot')" class="px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs">Close</button>
-        <button onclick="copyDiscord(this)" class="px-3 py-2 rounded-lg bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-600/30 text-xs font-mono">
-          Discord: luckyluke7057 <span class="copy-badge">(Copy)</span>
-        </button>
-        <a href="https://x.com/cashcarlo24" target="_blank" class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-500 text-xs font-semibold">DM @cashcarlo24 ↗</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Interactive JavaScript for Modals & Discord Copy -->
   <script>
-    const DISCORD_HANDLE = "luckyluke7057";
+    /* --- 1. Web Audio Tactile Micro-Click --- */
+    let sfxEnabled = true;
+    let audioCtx = null;
 
-    function copyDiscord(btnElement) {
-      navigator.clipboard.writeText(DISCORD_HANDLE);
-      const badge = btnElement.querySelector('.copy-badge');
-      if (badge) {
-        const originalText = badge.innerText;
-        badge.innerText = "Copied! ✓";
-        setTimeout(() => { badge.innerText = originalText; }, 2000);
+    function playClick(freq = 680) {
+      if (!sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.035);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.04);
+      } catch (e) {}
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      const btn = document.getElementById('sfx-toggle');
+      btn.textContent = sfxEnabled ? '[SFX: ON]' : '[SFX: OFF]';
+      btn.classList.toggle('active', sfxEnabled);
+      if (sfxEnabled) playClick(820);
+    }
+
+    function toggleGrid() {
+      document.body.classList.toggle('grid-mode');
+      const isOn = document.body.classList.contains('grid-mode');
+      const btn = document.getElementById('grid-toggle');
+      btn.textContent = isOn ? '[GRID: ON]' : '[GRID: OFF]';
+      btn.classList.toggle('active', isOn);
+      playClick(520);
+    }
+
+    /* --- 2. Live Nairobi Clock & Cursor Telemetry --- */
+    function updateClock() {
+      const now = new Date();
+      const timeStr = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Africa/Nairobi',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(now);
+      document.getElementById('live-clock').textContent = `NBO ${timeStr} EAT`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    window.addEventListener('mousemove', (e) => {
+      const x = String(e.clientX).padStart(4, '0');
+      const y = String(e.clientY).padStart(4, '0');
+      document.getElementById('cursor-coords').textContent = `X: ${x} // Y: ${y} — PRESS ⌘K`;
+    });
+
+    /* --- 3. Toast & Discord Copy --- */
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyDiscord() {
+      navigator.clipboard.writeText('luckyluke7057');
+      playClick(900);
+      showToast('Copied Discord: luckyluke7057');
+    }
+
+    /* --- 4. Project Data & Interactive Flow Simulator --- */
+    const PROJECTS = {
+      tapstar: {
+        kicker: '01 // FLAGSHIP PRODUCT — BASE MAINNET',
+        title: 'TapStar Space',
+        desc: 'Competitive real-money PvP browser game deployed on Base. Players lock stakes in a verified smart contract, compete in real time, and receive instant payouts backed by cryptographic server verification.',
+        simTitle: 'Interactive Architecture — Click Steps',
+        steps: [
+          {
+            label: '1. Stake',
+            code: 'lockStake(matchId, amount) → Base Escrow Contract',
+            note: 'Both players deposit stakes onchain. Funds stay locked in the verified contract—never in a personal wallet.'
+          },
+          {
+            label: '2. Match',
+            code: 'Cloudflare Worker + Firebase Realtime Sync',
+            note: 'Low-latency matchmaking and live tap telemetry sync cleanly across mobile Safari, Android, and desktop.'
+          },
+          {
+            label: '3. Verify',
+            code: 'ECDSA.sign(matchId, winnerAddress) → Proof',
+            note: 'Backend validates the real match outcome and signs a tamper-proof cryptographic receipt to stop client cheating.'
+          },
+          {
+            label: '4. Payout',
+            code: 'claimReward(matchId, signature) → Instant Transfer',
+            note: 'Smart contract verifies the signature and releases the pot directly to the winner on Base.'
+          }
+        ],
+        bullets: [
+          'Verified holding & escrow smart contract deployed live on Base.',
+          'Tamper-proof server-side signature verification before fund release.',
+          'Responsive mobile-first wallet UX built with Cloudflare Workers & Firebase.'
+        ],
+        links: [
+          { label: 'Launch TapStar ↗', url: 'https://tapstar.space', primary: true },
+          { label: 'Verified Contract ↗', url: 'https://basescan.org/address/0xC96bf9BE7C47624CCdB4104dB4F9DC247b7a52c4#code' },
+          { label: 'GitHub Repo ↗', url: 'https://github.com/luckyluke300/tapstar' }
+        ]
+      },
+      escrow: {
+        kicker: '02 // ONCHAIN INFRASTRUCTURE — BASE USDC',
+        title: 'Agent Escrow',
+        desc: 'Trustless USDC escrow protocol on Base built for autonomous AI agents. Enables agent-to-agent commerce where funds are programmatically locked and released only when deliverables pass verification.',
+        simTitle: 'Escrow State Machine — Click Steps',
+        steps: [
+          {
+            label: '1. Fund',
+            code: 'createEscrow(buyerAgent, sellerAgent, usdcAmount)',
+            note: 'Buyer agent deposits USDC into the Base escrow contract with a defined task hash and deadline.'
+          },
+          {
+            label: '2. Execute',
+            code: 'POST /api/x402/task → Deliverable Payload',
+            note: 'Seller agent completes the paid API/compute task and returns structured proof of execution.'
+          },
+          {
+            label: '3. Settle',
+            code: 'release(escrowId) → USDC Sent to Seller',
+            note: 'Once output meets conditions, the contract settles USDC autonomously with zero human intervention.'
+          },
+          {
+            label: '4. Guardrail',
+            code: 'if (block.timestamp > deadline) → refund(buyer)',
+            note: 'Built-in timeout refunds protect buyer agents if a counterparty stalls or fails to deliver.'
+          }
+        ],
+        bullets: [
+          'Built specifically for autonomous AI agent workflows settling in USDC on Base.',
+          'Clean separation between payment settlement and offchain execution verification.',
+          'Open-source codebase designed for x402 and agentic wallet integrations.'
+        ],
+        links: [
+          { label: 'View Source on GitHub ↗', url: 'https://github.com/luckyluke300/agent-escrow', primary: true },
+          { label: 'Follow Build on X ↗', url: 'https://x.com/cashcarlo24' }
+        ]
+      },
+      services: {
+        kicker: '03 // FREELANCE STUDIO — FIXED-PRICE USDC',
+        title: 'Web3 Fix & Build Studio',
+        desc: 'My dedicated services storefront for founders and teams who need fast, fixed-price execution on Base & Ethereum—no agencies, no retainers, and zero private-key access required.',
+        simTitle: 'Fixed-Price Sprints — Click Tier',
+        steps: [
+          {
+            label: '$80 Fix',
+            code: 'Mobile & Wallet Fix // 24h Turnaround',
+            note: 'Fixes cropped mobile wallet modals, auto-switches networks to Base, and stops frozen mint/pay buttons.'
+          },
+          {
+            label: '$180 Page',
+            code: 'Mint / Claim / Checkout // 48h Turnaround',
+            note: 'Complete wallet-connected page with live contract reads, tx states, and Basescan receipts.'
+          },
+          {
+            label: '$250 Bot',
+            code: 'Discord / Telegram Notifier // 48h Turnaround',
+            note: 'Serverless Cloudflare Worker bot broadcasting real-time onchain mints, buys, or stakes.'
+          },
+          {
+            label: 'Process',
+            code: '50% USDC Deposit → Live Staging → 50% PR Handoff',
+            note: 'You test the working staging link on your own phone before sending the final 50%.'
+          }
+        ],
+        bullets: [
+          'Flat USDC pricing on Base or Ethereum with 24–48h delivery windows.',
+          'Zero key risk: only public contract address, ABI, and frontend repo needed.',
+          'Dedicated storefront with interactive package specs and instant booking.'
+        ],
+        links: [
+          { label: 'Open Services Site ↗', url: 'https://luckyluke300.github.io/services/', primary: true },
+          { label: 'DM @cashcarlo24 ↗', url: 'https://x.com/cashcarlo24' }
+        ]
+      }
+    };
+
+    let currentProject = 'tapstar';
+    let currentStep = 0;
+
+    function selectProject(id) {
+      currentProject = id;
+      currentStep = 0;
+      playClick(640);
+
+      document.querySelectorAll('.project-row').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.id === id);
+      });
+
+      renderInspector();
+    }
+
+    function selectStep(idx) {
+      currentStep = idx;
+      playClick(760);
+      renderInspector();
+    }
+
+    function renderInspector() {
+      const p = PROJECTS[currentProject];
+      const step = p.steps[currentStep];
+
+      const stepsHtml = p.steps.map((s, i) => `
+        <button class="sim-step-btn ${i === currentStep ? 'active' : ''}" onclick="selectStep(${i})">
+          ${s.label}
+        </button>
+      `).join('');
+
+      const bulletsHtml = p.bullets.map((b, i) => `
+        <li><span class="num">0${i + 1}</span><span>${b}</span></li>
+      `).join('');
+
+      const linksHtml = p.links.map(l => `
+        <a href="${l.url}" target="_blank" class="${l.primary ? 'btn-primary' : 'btn-outline'}" onclick="playClick()">
+          ${l.label}
+        </a>
+      `).join('');
+
+      document.getElementById('inspector').innerHTML = `
+        <div>
+          <div class="inspector-kicker">${p.kicker}</div>
+          <h2 class="inspector-title">${p.title}</h2>
+          <p class="inspector-desc">${p.desc}</p>
+
+          <div class="sim-box">
+            <div class="sim-header">
+              <span>${p.simTitle}</span>
+              <span>STEP 0${currentStep + 1} / 0${p.steps.length}</span>
+            </div>
+            <div class="sim-steps">${stepsHtml}</div>
+            <div class="sim-body">
+              <div class="sim-code-line">> ${step.code}</div>
+              <div class="sim-note">${step.note}</div>
+            </div>
+          </div>
+
+          <ul class="spec-bullets">${bulletsHtml}</ul>
+        </div>
+        <div class="inspector-links">${linksHtml}</div>
+      `;
+    }
+
+    renderInspector();
+
+    /* --- 5. Command Palette (Cmd+K / Ctrl+K) --- */
+    const COMMANDS = [
+      { name: 'Inspect: TapStar Space', hint: 'Project 01', action: () => { selectProject('tapstar'); document.getElementById('work').scrollIntoView(); } },
+      { name: 'Inspect: Agent Escrow', hint: 'Project 02', action: () => { selectProject('escrow'); document.getElementById('work').scrollIntoView(); } },
+      { name: 'Inspect: Services Studio', hint: 'Project 03', action: () => { selectProject('services'); document.getElementById('work').scrollIntoView(); } },
+      { name: 'Open Services Site', hint: 'External ↗', action: () => window.open('https://luckyluke300.github.io/services/', '_blank') },
+      { name: 'Open GitHub (luckyluke300)', hint: 'External ↗', action: () => window.open('https://github.com/luckyluke300', '_blank') },
+      { name: 'Open X (@cashcarlo24)', hint: 'External ↗', action: () => window.open('https://x.com/cashcarlo24', '_blank') },
+      { name: 'Copy Discord Handle (luckyluke7057)', hint: 'Clipboard', action: () => copyDiscord() },
+      { name: 'Toggle Blueprint Grid Mode', hint: 'View', action: () => toggleGrid() },
+      { name: 'Toggle Sound Effects', hint: 'Audio', action: () => toggleSfx() }
+    ];
+
+    let cmdSelected = 0;
+    let filteredCmds = [...COMMANDS];
+
+    function openCmd() {
+      playClick(720);
+      document.getElementById('cmd-backdrop').classList.add('open');
+      const input = document.getElementById('cmd-input');
+      input.value = '';
+      filteredCmds = [...COMMANDS];
+      cmdSelected = 0;
+      renderCmdList();
+      setTimeout(() => input.focus(), 10);
+    }
+
+    function closeCmd() {
+      document.getElementById('cmd-backdrop').classList.remove('open');
+    }
+
+    function renderCmdList() {
+      const list = document.getElementById('cmd-list');
+      if (!filteredCmds.length) {
+        list.innerHTML = `<div class="cmd-item" style="color: var(--muted);">No matching commands</div>`;
+        return;
+      }
+      list.innerHTML = filteredCmds.map((c, i) => `
+        <button class="cmd-item ${i === cmdSelected ? 'selected' : ''}" onclick="runCmd(${i})">
+          <span>${c.name}</span>
+          <span class="cmd-hint">${c.hint}</span>
+        </button>
+      `).join('');
+    }
+
+    function runCmd(idx) {
+      const cmd = filteredCmds[idx];
+      if (cmd) {
+        closeCmd();
+        cmd.action();
       }
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.remove('hidden');
-    }
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-    }
+    document.getElementById('cmd-input').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      filteredCmds = COMMANDS.filter(c => c.name.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q));
+      cmdSelected = 0;
+      renderCmdList();
+    });
+
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('[id^="modal-"]').forEach(modal => modal.classList.add('hidden'));
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const isOpen = document.getElementById('cmd-backdrop').classList.contains('open');
+        isOpen ? closeCmd() : openCmd();
+      } else if (document.getElementById('cmd-backdrop').classList.contains('open')) {
+        if (e.key === 'Escape') closeCmd();
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          cmdSelected = (cmdSelected + 1) % filteredCmds.length;
+          renderCmdList();
+        }
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          cmdSelected = (cmdSelected - 1 + filteredCmds.length) % filteredCmds.length;
+          renderCmdList();
+        }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          runCmd(cmdSelected);
+        }
       }
     });
   </script>
